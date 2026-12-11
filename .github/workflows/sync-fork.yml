@@ -45,12 +45,12 @@ jobs:
         run: |
           set -euo pipefail
           # Is fast-forward possible?
-          if git merge-base --is-ancestor main upstream/main; then
+          if git merge-base --is-ancestor upstream/main main; then
             echo "ff_needed=false" >> "$GITHUB_OUTPUT"
             echo "No update needed."
             exit 0
           fi
-          if git merge-base --is-ancestor upstream/main main; then
+          if git merge-base --is-ancestor main upstream/main; then
             # upstream is ahead; fast-forward our branch
             git merge --ff-only upstream/main
             echo "ff_needed=true" >> "$GITHUB_OUTPUT"
